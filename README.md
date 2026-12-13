@@ -87,7 +87,7 @@ From the repository root:
 python -m pytest -q
 ```
 
-## Main Python API
+## Additional integration test suites\n\nTwo test suites have also been added from the supplied test code:\n\n- `tests/manual_control_tests.py` covers manual wave/ripple/tripod gait operation, draft-configuration locks, demo-mode pulse blocking, speed limits, command timeout, serial faults, and emergency stop behavior.\n- `tests/two_terrain_tests.py` covers the flat/rough terrain allowlist, slope rejection, policy behavior, legacy model rejection, and two-class evaluation metrics.\n\n**Current limitation:** these are integration tests for a larger runtime. The current repository contains the `hexapod_ik` kinematics package, but does not yet contain the imported `hexapod.control`, `hexapod.protocol`, `hexapod.server`, terrain/policy/training modules, or the referenced `robot.user-draft.json` and `robot.example.json` files. Therefore these two suites are stored as supplied test sources and are not included in the default pytest discovery pattern; they cannot run until those runtime modules and configuration files are added. The runnable baseline remains `python -m pytest -q`.\n\n## Main Python API
 
 ```python
 from hexapod_ik.kinematics import (
